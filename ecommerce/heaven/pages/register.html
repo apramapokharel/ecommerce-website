@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – Heaven</title>
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    .navbar {
+      position: sticky;
+      top: 0;
+    }
+    .auth-page {
+      min-height: calc(100vh - 72px);
+      background: #f5f0eb;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4rem 1rem;
+    }
+    .auth-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .auth-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .auth-card .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7a6a5a;
+      margin-bottom: 2rem;
+    }
+    .auth-card label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 0.35rem;
+    }
+    .auth-card input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #ddd;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      transition: border-color 0.2s;
+    }
+    .auth-card input:focus { outline: none; border-color: #1a1a1a; }
+    .field-error {
+      font-size: 0.78rem;
+      color: #c0392b;
+      margin-bottom: 0.9rem;
+      display: none;
+    }
+    .auth-card .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .auth-card .btn-submit:hover { background: #333; }
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .auth-switch a { color: #1a1a1a; text-decoration: underline; }
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+    .alert-error { background: #fdecea; color: #c0392b; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-logo"><a href="../index.html">Heaven</a></div>
+    <div class="nav-right">
+      <a href="contact.html">Contact</a>
+      <a href="login_page.php" class="nav-icon" aria-label="Login / Register">&#128100;</a>
+      <a href="#" class="nav-icon">&#128722; <span class="cart-count">0</span></a>
+    </div>
+    <button class="hamburger" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">&times;</button>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login_page.php">Login / Register</a>
+  </div>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1>Create Account</h1>
+      <p class="subtitle">Join Heaven and shop with ease</p>
+
+      <?php if (!empty($_SESSION['errors'])): ?>
+        <?php foreach ($_SESSION['errors'] as $err): ?>
+          <div class="alert alert-error"><?= htmlspecialchars($err) ?></div>
+        <?php endforeach; unset($_SESSION['errors']); ?>
+      <?php endif; ?>
+
+      <form id="regForm" action="register.php" method="POST" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" />
+        <span class="field-error" id="usernameErr">At least 3 characters required.</span>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" />
+        <span class="field-error" id="emailErr">Enter a valid email address.</span>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Min. 6 characters" />
+        <span class="field-error" id="passwordErr">At least 6 characters required.</span>
+
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm" placeholder="Repeat your password" />
+        <span class="field-error" id="confirmErr">Passwords do not match.</span>
+
+        <button type="submit" class="btn-submit">Create Account</button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login_page.php">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    initMobileMenu();
+
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+      const username = document.getElementById('username').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm  = document.getElementById('confirm').value;
+
+      const show = (id, visible) => document.getElementById(id).style.display = visible ? 'block' : 'none';
+
+      const uErr = username.length < 3;
+      const eErr = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const pErr = password.length < 6;
+      const cErr = password !== confirm;
+
+      show('usernameErr', uErr);
+      show('emailErr',    eErr);
+      show('passwordErr', pErr);
+      show('confirmErr',  cErr);
+
+      if (uErr || eErr || pErr || cErr) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

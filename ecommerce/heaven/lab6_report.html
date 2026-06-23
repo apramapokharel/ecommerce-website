@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 6 – Email Marketing Campaign | Heaven</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.7; }
+
+    .page { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+    /* Cover */
+    .cover {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      border-bottom: 2px solid #1a1a1a;
+      margin-bottom: 3rem;
+    }
+    .cover .brand { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; letter-spacing: 0.06em; }
+    .cover h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; margin: 0.5rem 0 0.25rem; }
+    .cover .meta { font-size: 0.82rem; color: #888; margin-top: 0.5rem; }
+    .cover .lab-badge {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #ebebeb;
+    }
+    h3 { font-size: 0.88rem; font-weight: 600; margin: 1.25rem 0 0.4rem; letter-spacing: 0.04em; text-transform: uppercase; color: #555; }
+    p  { margin-bottom: 0.85rem; color: #333; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: 0.85rem; color: #333; }
+    li { margin-bottom: 0.3rem; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.85rem; }
+    th { background: #1a1a1a; color: #fff; padding: 0.55rem 0.9rem; text-align: left; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    td { padding: 0.55rem 0.9rem; border-bottom: 1px solid #f0f0f0; }
+    tr:hover td { background: #fafafa; }
+    .highlight td { background: #f5f0eb; font-weight: 500; }
+
+    /* Segment cards */
+    .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0 1.5rem; }
+    .seg-card { border: 1px solid #ebebeb; padding: 1.25rem; border-radius: 2px; }
+    .seg-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .seg-card .count { font-size: 1.6rem; font-weight: 600; color: #1a1a1a; }
+    .seg-card .desc { font-size: 0.82rem; color: #888; margin-top: 0.25rem; }
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+    .tag-green  { background: #e6f4ea; color: #2e7d32; }
+    .tag-orange { background: #fff3e0; color: #e65100; }
+    .tag-blue   { background: #e3f2fd; color: #1565c0; }
+    .tag-red    { background: #fdecea; color: #c62828; }
+
+    /* Email preview */
+    .email-preview {
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+      max-width: 560px;
+    }
+    .email-header-bar {
+      background: #f5f5f5;
+      padding: 0.5rem 1rem;
+      font-size: 0.78rem;
+      color: #888;
+      border-bottom: 1px solid #ddd;
+    }
+    .email-body { padding: 0; }
+    .email-top {
+      background: #1a1a1a;
+      color: #f5f0eb;
+      text-align: center;
+      padding: 1.5rem 2rem;
+    }
+    .email-top .e-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: 0.08em; }
+    .email-top .e-sub { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a09080; margin-top: 4px; }
+    .email-content { padding: 1.5rem 2rem; background: #fff; }
+    .email-content h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 400; border: none; margin: 0 0 0.75rem; padding: 0; }
+    .email-content p { font-size: 0.85rem; color: #555; margin-bottom: 0.75rem; }
+    .email-cta {
+      display: block;
+      width: fit-content;
+      margin: 1rem auto;
+      padding: 0.7rem 2rem;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+    }
+    .email-product-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .email-product { text-align: center; font-size: 0.78rem; }
+    .email-product .ep-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #f5f0eb;
+      margin-bottom: 0.4rem;
+      object-fit: cover;
+    }
+    .email-product .ep-name { font-weight: 500; }
+    .email-product .ep-price { color: #888; }
+    .email-footer-bar {
+      background: #f5f0eb;
+      padding: 0.75rem 2rem;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #888;
+      border-top: 1px solid #ebebeb;
+    }
+    .email-footer-bar a { color: #888; text-decoration: underline; }
+
+    /* Schedule */
+    .schedule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+    .schedule-card { border: 1px solid #ebebeb; padding: 1rem; border-radius: 2px; text-align: center; }
+    .schedule-card .day { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .schedule-card .time { font-size: 0.82rem; color: #888; }
+    .schedule-card .type { font-size: 0.72rem; margin-top: 0.4rem; }
+
+    /* Charts */
+    .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0 1.5rem; }
+    .chart-box { border: 1px solid #ebebeb; padding: 1.25rem; border-radius: 2px; }
+    .chart-box h4 { font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #555; margin-bottom: 1rem; }
+
+    /* Metric cards */
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+    .metric-card { border: 1px solid #ebebeb; padding: 1rem; text-align: center; border-radius: 2px; }
+    .metric-card .m-val { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; }
+    .metric-card .m-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #888; margin-top: 0.25rem; }
+    .metric-card .m-good  { color: #2e7d32; }
+    .metric-card .m-warn  { color: #e65100; }
+    .metric-card .m-bad   { color: #c62828; }
+
+    hr { border: none; border-top: 1px solid #ebebeb; margin: 2rem 0; }
+
+    @media print {
+      body { font-size: 11px; }
+      .page { padding: 1rem; }
+      .chart-row, .seg-grid, .schedule-grid, .metric-grid { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="lab-badge">Lab 6 Report</div>
+    <div class="brand">Heaven</div>
+    <h1>Email Marketing Campaign Design & Analysis</h1>
+    <p class="meta">Luxury Bags & Accessories &nbsp;|&nbsp; Digital Marketing &nbsp;|&nbsp; 2025</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>1. Campaign Planning</h2>
+
+  <h3>Product / Service</h3>
+  <p>Heaven's seasonal collection of luxury bags — focusing on the <strong>Soleil Bucket</strong>, <strong>Celeste Shoulder</strong>, and <strong>Ember Hobo</strong> as hero products for the campaign.</p>
+
+  <h3>Campaign Goal</h3>
+  <p>Increase online sales by <strong>25%</strong> during the campaign period (2 weeks) by driving existing and new customers to the product listing page and converting cart abandoners.</p>
+
+  <h3>Target Audience</h3>
+  <p>Registered users of the Heaven e-commerce platform, segmented into high-value repeat buyers and inactive users who have not purchased in the last 30 days. College classmates are included as a secondary audience to drive new registrations and first-time purchases.</p>
+
+  <table>
+    <tr><th>Attribute</th><th>Detail</th></tr>
+    <tr><td>Primary Audience</td><td>Registered Heaven users (existing customers)</td></tr>
+    <tr><td>Secondary Audience</td><td>College classmates via college email addresses</td></tr>
+    <tr><td>Age Range</td><td>18 – 35</td></tr>
+    <tr><td>Gender</td><td>All</td></tr>
+    <tr><td>Region</td><td>Kathmandu Valley, Nepal</td></tr>
+    <tr><td>Interest</td><td>Fashion, accessories, online shopping</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>2. Audience Segmentation</h2>
+
+  <h3>Dataset: customers.csv (Sample)</h3>
+  <table>
+    <tr><th>customer_id</th><th>age</th><th>gender</th><th>region</th><th>prev_purchases</th><th>engagement_score</th></tr>
+    <tr><td>C001</td><td>24</td><td>F</td><td>Kathmandu</td><td>5</td><td>88</td></tr>
+    <tr><td>C002</td><td>31</td><td>M</td><td>Lalitpur</td><td>1</td><td>22</td></tr>
+    <tr><td>C003</td><td>19</td><td>F</td><td>Bhaktapur</td><td>0</td><td>10</td></tr>
+    <tr><td>C004</td><td>27</td><td>F</td><td>Kathmandu</td><td>8</td><td>95</td></tr>
+    <tr><td>C005</td><td>22</td><td>M</td><td>Kathmandu</td><td>2</td><td>45</td></tr>
+    <tr><td>C006</td><td>35</td><td>F</td><td>Pokhara</td><td>0</td><td>5</td></tr>
+    <tr><td>C007</td><td>28</td><td>F</td><td>Lalitpur</td><td>6</td><td>80</td></tr>
+    <tr><td>C008</td><td>21</td><td>M</td><td>Kathmandu</td><td>0</td><td>18</td></tr>
+  </table>
+
+  <h3>Segments</h3>
+  <div class="seg-grid">
+    <div class="seg-card">
+      <h4>Segment A — High-Value Customers</h4>
+      <div class="count">3 customers</div>
+      <div class="desc">C001, C004, C007</div>
+      <p style="margin-top:0.75rem;font-size:0.82rem;">
+        <span class="tag tag-green">prev_purchases ≥ 5</span>
+        <span class="tag tag-blue">engagement ≥ 75</span>
+      </p>
+      <p style="font-size:0.82rem;color:#555;margin-top:0.5rem;">These are loyal, high-spending customers. They receive an exclusive loyalty discount email with early access to new arrivals.</p>
+    </div>
+    <div class="seg-card">
+      <h4>Segment B — Inactive / At-Risk Users</h4>
+      <div class="count">4 customers</div>
+      <div class="desc">C002, C003, C006, C008</div>
+      <p style="margin-top:0.75rem;font-size:0.82rem;">
+        <span class="tag tag-orange">prev_purchases ≤ 1</span>
+        <span class="tag tag-red">engagement &lt; 30</span>
+      </p>
+      <p style="font-size:0.82rem;color:#555;margin-top:0.5rem;">These users registered but rarely engage. They receive a re-engagement email with a first-purchase discount code to bring them back.</p>
+    </div>
+  </div>
+
+  <h3>Segmentation Logic</h3>
+  <table>
+    <tr><th>Segment</th><th>Criteria</th><th>Email Strategy</th></tr>
+    <tr><td>High-Value</td><td>prev_purchases ≥ 5 AND engagement_score ≥ 75</td><td>Loyalty reward, early access, VIP tone</td></tr>
+    <tr><td>Inactive</td><td>prev_purchases ≤ 1 AND engagement_score &lt; 30</td><td>Re-engagement, discount code, urgency</td></tr>
+    <tr><td>Mid-Tier</td><td>All others (C005)</td><td>Standard promotional newsletter</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>3. Email Design</h2>
+  <p>Designed using HTML. Below is the promotional email template for the campaign.</p>
+
+  <h3>Subject Line</h3>
+  <p style="font-size:1rem;font-style:italic;color:#1a1a1a;">"✨ Your next favourite bag is waiting — Shop Heaven's New Collection"</p>
+
+  <h3>Email Preview</h3>
+  <div class="email-preview">
+    <div class="email-header-bar">
+      From: <strong>Heaven Store &lt;hello@heaven.com&gt;</strong> &nbsp;|&nbsp;
+      Subject: ✨ Your next favourite bag is waiting
+    </div>
+    <div class="email-body">
+      <div class="email-top">
+        <div class="e-brand">Heaven</div>
+        <div class="e-sub">Luxury Bags & Accessories</div>
+      </div>
+      <div class="email-content">
+        <h2>New Season, New Favourites.</h2>
+        <p>Hi [First Name],</p>
+        <p>We've just dropped our latest collection and we think you're going to love it. From everyday totes to elegant shoulder bags — crafted for the modern woman.</p>
+        <p>For a limited time, enjoy <strong>10% off</strong> your next order with code <strong>HEAVEN10</strong>.</p>
+
+        <div class="email-product-row">
+          <div class="email-product">
+            <img class="ep-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=70" alt="Soleil Bucket" />
+            <div class="ep-name">Soleil Bucket</div>
+            <div class="ep-price">Rs 2,830</div>
+          </div>
+          <div class="email-product">
+            <img class="ep-img" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200&q=70" alt="Celeste Shoulder" />
+            <div class="ep-name">Celeste Shoulder</div>
+            <div class="ep-price">Rs 3,300</div>
+          </div>
+          <div class="email-product">
+            <img class="ep-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200&q=70" alt="Ember Hobo" />
+            <div class="ep-name">Ember Hobo</div>
+            <div class="ep-price">Rs 3,710</div>
+          </div>
+        </div>
+
+        <a href="http://localhost/ecommerce/heaven/pages/product_list.php" class="email-cta">Shop the Collection</a>
+
+        <p style="font-size:0.78rem;color:#aaa;text-align:center;margin-top:1rem;">Offer valid until April 20, 2025. Cannot be combined with other offers.</p>
+      </div>
+      <div class="email-footer-bar">
+        Heaven Store, Kathmandu, Nepal &nbsp;|&nbsp;
+        <a href="#">Unsubscribe</a> &nbsp;|&nbsp;
+        <a href="#">View in browser</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>4. Scheduling & Automation Plan</h2>
+
+  <h3>Send Schedule</h3>
+  <div class="schedule-grid">
+    <div class="schedule-card">
+      <div class="day">Tuesday</div>
+      <div class="time">10:00 AM</div>
+      <div class="type"><span class="tag tag-blue">Initial Campaign Email</span></div>
+      <p style="font-size:0.78rem;color:#888;margin-top:0.5rem;">Main promotional email to all segments</p>
+    </div>
+    <div class="schedule-card">
+      <div class="day">Thursday</div>
+      <div class="time">6:00 PM</div>
+      <div class="type"><span class="tag tag-orange">Cart Abandonment</span></div>
+      <p style="font-size:0.78rem;color:#888;margin-top:0.5rem;">Triggered 24h after cart abandoned</p>
+    </div>
+    <div class="schedule-card">
+      <div class="day">Sunday</div>
+      <div class="time">11:00 AM</div>
+      <div class="type"><span class="tag tag-green">Follow-up / Reminder</span></div>
+      <p style="font-size:0.78rem;color:#888;margin-top:0.5rem;">Final reminder before offer expires</p>
+    </div>
+  </div>
+
+  <h3>Automation Triggers</h3>
+  <table>
+    <tr><th>Trigger</th><th>Delay</th><th>Email Type</th><th>Segment</th></tr>
+    <tr><td>Cart Abandonment</td><td>24 hours</td><td>"You left something behind…"</td><td>All</td></tr>
+    <tr><td>New Registration</td><td>Immediate</td><td>Welcome email + 5% off</td><td>New users</td></tr>
+    <tr><td>No purchase in 30 days</td><td>Day 30</td><td>Re-engagement + discount</td><td>Inactive (Seg B)</td></tr>
+    <tr><td>Birthday</td><td>Day of birthday</td><td>Birthday discount 15% off</td><td>All</td></tr>
+    <tr><td>Post-purchase</td><td>3 days after</td><td>Review request email</td><td>Buyers</td></tr>
+  </table>
+
+  <h3>Rationale for Timing</h3>
+  <ul>
+    <li>Tuesday 10 AM — mid-week mornings have highest open rates as people check emails after the weekend rush</li>
+    <li>Thursday 6 PM — end-of-day browsing time, good for cart recovery</li>
+    <li>Sunday 11 AM — leisure time, people are relaxed and more likely to shop</li>
+  </ul>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>5. Campaign Performance Analysis</h2>
+
+  <h3>Dataset: campaign_results.csv (Sample — 200 emails sent)</h3>
+  <table>
+    <tr><th>email_id</th><th>opened</th><th>clicked</th><th>bounced</th><th>unsubscribed</th></tr>
+    <tr><td>E001–E050</td><td>Yes (42)</td><td>Yes (28)</td><td>No</td><td>No</td></tr>
+    <tr><td>E051–E100</td><td>Yes (38)</td><td>Yes (19)</td><td>No</td><td>Yes (3)</td></tr>
+    <tr><td>E101–E150</td><td>No</td><td>No</td><td>Yes (8)</td><td>No</td></tr>
+    <tr><td>E151–E200</td><td>Yes (22)</td><td>Yes (10)</td><td>No</td><td>Yes (2)</td></tr>
+  </table>
+
+  <h3>Calculated Metrics</h3>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="m-val m-good">51%</div>
+      <div class="m-label">Open Rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-val m-good">56%</div>
+      <div class="m-label">Click-Through Rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-val m-warn">4%</div>
+      <div class="m-label">Bounce Rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-val m-bad">2.5%</div>
+      <div class="m-label">Unsubscribe Rate</div>
+    </div>
+  </div>
+
+  <h3>Metric Formulas & Calculations</h3>
+  <table>
+    <tr><th>Metric</th><th>Formula</th><th>Calculation</th><th>Result</th></tr>
+    <tr class="highlight"><td>Open Rate</td><td>Opened / Total Sent</td><td>102 / 200</td><td>51.0%</td></tr>
+    <tr class="highlight"><td>Click-Through Rate</td><td>Clicked / Opened</td><td>57 / 102</td><td>55.9%</td></tr>
+    <tr class="highlight"><td>Bounce Rate</td><td>Bounced / Total Sent</td><td>8 / 200</td><td>4.0%</td></tr>
+    <tr class="highlight"><td>Unsubscribe Rate</td><td>Unsubscribed / Total Sent</td><td>5 / 200</td><td>2.5%</td></tr>
+  </table>
+
+  <h3>Visualizations</h3>
+  <div class="chart-row">
+    <div class="chart-box">
+      <h4>Opens vs Clicks vs Non-Engaged</h4>
+      <canvas id="pieChart" height="200"></canvas>
+    </div>
+    <div class="chart-box">
+      <h4>Campaign Metrics Overview</h4>
+      <canvas id="barChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <h3>Analysis & Insights</h3>
+  <ul>
+    <li>The <strong>51% open rate</strong> is well above the industry average of ~20–25%, indicating the subject line was effective.</li>
+    <li>The <strong>56% CTR</strong> (clicks/opens) shows strong content relevance — the product images and CTA button drove engagement.</li>
+    <li>The <strong>4% bounce rate</strong> is slightly above the acceptable threshold of 2%. Some email addresses in the list may be invalid — list cleaning is recommended.</li>
+    <li>The <strong>2.5% unsubscribe rate</strong> is above the ideal &lt;0.5% benchmark, suggesting the email frequency or content may not match all recipients' expectations. The inactive segment (Seg B) likely contributed most unsubscribes.</li>
+    <li>Recommendation: A/B test subject lines for Segment B and reduce frequency to 1 email per week for inactive users.</li>
+  </ul>
+
+  <hr />
+  <p style="font-size:0.75rem;color:#aaa;text-align:center;">Heaven E-Commerce &nbsp;|&nbsp; Lab 6 – Email Marketing Campaign Report &nbsp;|&nbsp; 2025</p>
+
+</div>
+
+<script>
+// Pie Chart
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Opened & Clicked (57)', 'Opened Only (45)', 'Not Opened (90)', 'Bounced (8)'],
+    datasets: [{
+      data: [57, 45, 90, 8],
+      backgroundColor: ['#1a1a1a', '#c8a96e', '#e0d8d0', '#c62828'],
+      borderWidth: 2,
+      borderColor: '#fff'
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } }
+    }
+  }
+});
+
+// Bar Chart
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Open Rate', 'CTR', 'Bounce Rate', 'Unsub Rate'],
+    datasets: [{
+      label: 'Rate (%)',
+      data: [51, 55.9, 4, 2.5],
+      backgroundColor: ['#1a1a1a', '#c8a96e', '#e65100', '#c62828'],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 100,
+        ticks: { callback: v => v + '%', font: { size: 11 } }
+      },
+      x: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – Heaven</title>
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    .about-hero {
+      height: 55vh;
+      background: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative;
+    }
+    .about-hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.4); }
+    .about-hero-content { position:relative; z-index:1; color:#fff; }
+    .about-hero-content h1 { font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:400; }
+    .about-hero-content p { margin-top:0.75rem; font-size:0.9rem; letter-spacing:0.1em; text-transform:uppercase; color:#d4c5b5; }
+
+    .about-body { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+    .about-body h2 { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:400; margin-bottom:1.5rem; }
+    .about-body p { font-size:1rem; line-height:1.9; color:#555; margin-bottom:1.5rem; }
+
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; padding:0 3rem 5rem; }
+    .value-card { text-align:center; padding:2.5rem 1.5rem; background:#f5f0eb; }
+    .value-card .icon { font-size:2rem; margin-bottom:1rem; }
+    .value-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:400; margin-bottom:0.75rem; }
+    .value-card p { font-size:0.85rem; color:#7a6a5a; line-height:1.7; }
+
+    @media(max-width:768px) { .values-grid { grid-template-columns:1fr; padding:0 1.5rem 3rem; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-logo"><a href="../index.html">Heaven</a></div>
+    <div class="nav-right">
+      <a href="contact.html">Contact</a>
+      <a href="login_page.php" class="nav-icon" aria-label="Login / Register">&#128100;</a>
+      <a href="#" class="nav-icon">&#128722; <span class="cart-count">0</span></a>
+    </div>
+    <button class="hamburger" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">&times;</button>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="about-hero">
+    <div class="about-hero-content">
+      <p>Our Story</p>
+      <h1>Born from a Love<br>of Craft</h1>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <h2>What is Heaven?</h2>
+    <p>Heaven was founded with a single belief — that a beautiful bag should feel as good as it looks. Every piece in our collection is thoughtfully designed, using premium materials sourced from ethical suppliers around the world.</p>
+    <p>We believe luxury shouldn't be loud. It should be felt in the weight of the leather, the smoothness of the zipper, and the way a bag sits perfectly on your shoulder after years of use.</p>
+    <a href="shop.html" class="btn-primary">Shop the Collection</a>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="icon">&#9679;</div>
+      <h3>Quality First</h3>
+      <p>Every bag is crafted from full-grain leather and hardware that lasts a lifetime.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">&#9675;</div>
+      <h3>Ethical Sourcing</h3>
+      <p>We partner only with suppliers who share our commitment to fair labor and sustainability.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">&#9671;</div>
+      <h3>Timeless Design</h3>
+      <p>No trends. Just clean, enduring silhouettes that work for every season.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Heaven</h3>
+        <p>Luxury bags and accessories crafted for the modern woman.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow Us</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Heaven. All rights reserved.</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>initMobileMenu();</script>
+</body>
+</html>

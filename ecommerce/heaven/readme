@@ -1,0 +1,17 @@
+eSewa ID: 9806800001
+Password: Nepal@123
+MPIN: 1122
+Token: 123456
+
+
+
+
+
+UPDATE products SET price = 2550.00 WHERE name = 'Luna Tote';
+UPDATE products SET price = 3300.00 WHERE name = 'Celeste Shoulder';
+UPDATE products SET price = 2220.00 WHERE name = 'Nova Crossbody';
+UPDATE products SET price = 1820.00 WHERE name = 'Aria Mini';
+UPDATE products SET price = 2830.00 WHERE name = 'Soleil Bucket';
+UPDATE products SET price = 1320.00 WHERE name = 'Dusk Clutch';
+UPDATE products SET price = 3710.00 WHERE name = 'Ember Hobo';
+UPDATE products SET price = 1010.00 WHERE name = 'Zara Wristlet';

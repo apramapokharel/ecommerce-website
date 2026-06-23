@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heaven – Luxury Bags & Accessories</title>
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Announcement / Tagline Bar -->
+  <div class="announcement-bar">
+    Carry Your Bags in Style
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="pages/product_list.php">Shop</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/search.php">Search</a>
+    </div>
+    <div class="nav-logo">
+      <a href="index.html">Heaven</a>
+    </div>
+    <div class="nav-right">
+      <a href="pages/contact.html">Contact</a>
+      <a href="pages/login.html" class="nav-icon" aria-label="Login / Register">&#128100;</a>
+      <a href="#" class="nav-icon" aria-label="Cart">&#128722; <span class="cart-count">0</span></a>
+    </div>
+    <button class="hamburger" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">&times;</button>
+    <a href="pages/product_list.php">Shop</a>
+    <a href="pages/about.html">About</a>
+    <a href="pages/contact.html">Contact</a>
+  </div>
+
+  <!-- Hero Slideshow -->
+  <section class="hero-slideshow">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1600&q=80')"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=1600&q=80')"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=1600&q=80')"></div>
+    <button class="slide-btn prev" aria-label="Previous">&#8592;</button>
+    <button class="slide-btn next" aria-label="Next">&#8594;</button>
+    <div class="slide-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="categories section">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-img cat-1"></div>
+        <p>Tote Bags</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img cat-2"></div>
+        <p>Shoulder Bags</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img cat-3"></div>
+        <p>Crossbody</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img cat-4"></div>
+        <p>Accessories</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products section">
+    <h2 class="section-title">Best Sellers</h2>
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <section class="mid-banner">
+    <div class="mid-banner-content">
+      <p class="hero-sub">Crafted with care</p>
+      <h2>Timeless Pieces,<br>Everyday Luxury</h2>
+      <a href="pages/about.html" class="btn-outline">Our Story</a>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="products section">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="product-grid" id="newArrivalsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Heaven</h3>
+        <p>Luxury bags and accessories crafted for the modern woman.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="pages/product_list.php">All Products</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">FAQ</a>
+        <a href="pages/contact.html">Contact Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow Us</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

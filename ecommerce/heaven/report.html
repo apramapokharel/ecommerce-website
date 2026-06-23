@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Report – Heaven E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.7; }
+    .page { max-width: 860px; margin: 0 auto; padding: 4rem 2rem; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 3rem; border-bottom: 1px solid #ebebeb; padding-bottom: 1.5rem; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; margin: 2.5rem 0 1rem; color: #1a1a1a; }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; letter-spacing: 0.04em; }
+    p  { margin-bottom: 1rem; color: #444; font-size: 0.92rem; }
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; color: #444; font-size: 0.92rem; }
+    li { margin-bottom: 0.4rem; }
+    a  { color: #1a1a1a; }
+    code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      border-radius: 2px;
+    }
+    pre {
+      background: #1a1a1a;
+      color: #f5f0eb;
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      margin: 1rem 0 1.5rem;
+      border-radius: 2px;
+    }
+    .flow-diagram {
+      background: #f5f0eb;
+      border: 1px solid #e0d8d0;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 2;
+      border-radius: 2px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.88rem;
+    }
+    th {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 0.65rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    td { padding: 0.65rem 1rem; border-bottom: 1px solid #f0f0f0; color: #444; }
+    tr:hover td { background: #fafafa; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      background: #e6f4ea;
+      color: #2e7d32;
+    }
+    .section-divider { border: none; border-top: 1px solid #ebebeb; margin: 2.5rem 0; }
+    .ref-link { font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Technical Report</h1>
+  <p class="subtitle">Heaven E-Commerce — Digital Payment API Integration (eSewa) &nbsp;|&nbsp; Lab 1–5</p>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>1. Introduction</h2>
+
+  <h3>Lab 1 – Project Setup & Static Pages</h3>
+  <p>The project began with creating the Heaven e-commerce website structure using HTML, CSS, and PHP running on XAMPP (Apache + MySQL). Static pages were built: homepage (<code>index.html</code>), about, contact, and navigation components. A consistent design system was established using Playfair Display and Inter fonts with a neutral luxury colour palette.</p>
+
+  <h3>Lab 2 – User Authentication</h3>
+  <p>A MySQL database (<code>HeavenDB</code>) was created with a <code>users</code> table. Registration (<code>register.php</code>) and login (<code>login.php</code>) were implemented with server-side validation, bcrypt password hashing via <code>password_hash()</code>, and session management with <code>session_regenerate_id()</code> to prevent fixation attacks. An admin panel was built under <code>/admin/</code> with a separate <code>admins</code> table, sidebar navigation, and role-based access control.</p>
+
+  <h3>Lab 3 – Product Listing & Shopping Cart</h3>
+  <p>A <code>products</code> table was seeded with 8 bag products. <code>product_list.php</code> renders a filterable grid with search by name/category. A session-based shopping cart was implemented across <code>cart_action.php</code> and <code>cart.php</code>, supporting add, update quantity, remove, and clear operations. Pricing includes a 13% tax calculation with a live grand total updated via JavaScript without page reload.</p>
+
+  <h3>Lab 4 – Product Reviews</h3>
+  <p>A <code>product_feedback</code> table stores per-product reviews with a 1–5 star rating. <code>product.php</code> shows the product detail page with a review submission form (login required, one review per user per product enforced). Average ratings are computed with SQL <code>AVG()</code> and displayed as gold stars alongside all recent reviews.</p>
+
+  <h3>Lab 5 – eSewa Payment Integration</h3>
+  <p>The eSewa ePay v2 API was integrated for digital payment processing. The checkout flow generates a signed payment request using HMAC-SHA256, submits it to eSewa's sandbox, and handles success/failure callbacks with signature verification before recording the order in the database.</p>
+
+  <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>2. About eSewa</h2>
+  <p>eSewa is Nepal's first and most widely used digital wallet, operated by F1Soft International. It supports peer-to-peer transfers, utility bill payments, and merchant payments. For e-commerce integration, eSewa provides the <strong>ePay v2</strong> API which uses HMAC-SHA256 signed form submissions and returns a base64-encoded JSON response to the merchant's callback URL.</p>
+
+  <table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Payment Gateway</td><td>eSewa ePay v2</td></tr>
+    <tr><td>Test Endpoint</td><td><code>https://rc-epay.esewa.com.np/api/epay/main/v2/form</code></td></tr>
+    <tr><td>Test Merchant Code</td><td><code>EPAYTEST</code></td></tr>
+    <tr><td>Test Secret Key</td><td><code>8gBm/:&amp;EnhH.1/q</code></td></tr>
+    <tr><td>Test eSewa ID</td><td><code>9806800001</code> to <code>9806800005</code></td></tr>
+    <tr><td>Test Password</td><td><code>Nepal@123</code></td></tr>
+    <tr><td>Test MPIN</td><td><code>1122</code></td></tr>
+    <tr><td>Test Token</td><td><code>123456</code></td></tr>
+    <tr><td>Signature Algorithm</td><td>HMAC-SHA256 → Base64</td></tr>
+  </table>
+
+  <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>3. System Flow Diagram</h2>
+
+  <div class="flow-diagram">
+Customer Browser          Heaven Server              eSewa Server
+─────────────────────────────────────────────────────────────────
+1. Add items to cart
+        │
+2. Click "Proceed to Checkout"
+        │──────────────────────▶ checkout.php
+                                  │  Generate txn_uuid
+                                  │  Compute HMAC-SHA256 signature
+                                  │  Render hidden form fields
+        ◀─────────────────────────│
+3. Click "Pay with eSewa"
+        │──────────────────────────────────────────▶ eSewa ePay v2
+                                                      │  Validate signature
+                                                      │  Show eSewa login
+        ◀─────────────────────────────────────────────│
+4. Enter eSewa credentials &amp; confirm
+        │──────────────────────────────────────────▶ eSewa processes payment
+                                                      │
+                                  ◀───────────────────│ Redirect to success_url
+                                                        ?data=base64(JSON)
+5. esewa_success.php
+        │  Decode base64 JSON
+        │  Verify HMAC-SHA256 signature
+        │  Match txn_uuid with session
+        │  INSERT order + order_items
+        │  Clear cart session
+        ◀─────────────────────────│
+6. Show "Payment Successful" page
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>4. Integration Steps</h2>
+
+  <h3>4.1 Account Registration</h3>
+  <ol>
+    <li>Visit <a href="https://esewa.com.np" target="_blank">esewa.com.np</a> and create a merchant account.</li>
+    <li>For testing, use the sandbox at <a href="https://rc-epay.esewa.com.np" target="_blank">rc-epay.esewa.com.np</a> — no registration needed, use the test credentials above.</li>
+    <li>For production, submit your business details to eSewa and receive a live <code>product_code</code> and <code>secret_key</code>.</li>
+  </ol>
+
+  <h3>4.2 API Authentication Keys</h3>
+  <p>eSewa v2 uses HMAC-SHA256 for request signing. No OAuth token is required for the payment initiation — the signature acts as the authentication mechanism.</p>
+  <pre>// PHP: Generate signature
+$message   = $total_amount . ',' . $transaction_uuid . ',' . $product_code;
+$signature = base64_encode(hash_hmac('sha256', $message, $secret_key, true));</pre>
+
+  <h3>4.3 Callback / Redirect URL Setup</h3>
+  <p>Two URLs must be provided in the payment form:</p>
+  <ul>
+    <li><strong>success_url</strong> — eSewa redirects here with <code>?data=&lt;base64_json&gt;</code> on successful payment</li>
+    <li><strong>failure_url</strong> — eSewa redirects here if the user cancels or payment fails</li>
+  </ul>
+  <p>These must be publicly accessible URLs. For local testing, use <code>http://localhost/ecommerce/heaven/pages/esewa_success.php</code>.</p>
+
+  <h3>4.4 API Request Format</h3>
+  <p>The payment is initiated via an HTML form POST to the eSewa endpoint:</p>
+  <pre>&lt;form action="https://rc-epay.esewa.com.np/api/epay/main/v2/form" method="POST"&gt;
+  &lt;input type="hidden" name="amount"                value="1000" /&gt;
+  &lt;input type="hidden" name="tax_amount"            value="130" /&gt;
+  &lt;input type="hidden" name="total_amount"          value="1130" /&gt;
+  &lt;input type="hidden" name="transaction_uuid"      value="HVN-ABC123" /&gt;
+  &lt;input type="hidden" name="product_code"          value="EPAYTEST" /&gt;
+  &lt;input type="hidden" name="product_service_charge"  value="0" /&gt;
+  &lt;input type="hidden" name="product_delivery_charge" value="0" /&gt;
+  &lt;input type="hidden" name="success_url"  value="http://localhost/.../esewa_success.php" /&gt;
+  &lt;input type="hidden" name="failure_url"  value="http://localhost/.../esewa_failure.php" /&gt;
+  &lt;input type="hidden" name="signed_field_names" value="total_amount,transaction_uuid,product_code" /&gt;
+  &lt;input type="hidden" name="signature"    value="&lt;HMAC-SHA256-base64&gt;" /&gt;
+  &lt;button type="submit"&gt;Pay with eSewa&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+  <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>5. Sample Request / Response Payloads</h2>
+
+  <h3>Request Fields</h3>
+  <table>
+    <tr><th>Field</th><th>Description</th><th>Example</th></tr>
+    <tr><td><code>amount</code></td><td>Product amount (excl. tax)</td><td>1000</td></tr>
+    <tr><td><code>tax_amount</code></td><td>Tax amount</td><td>130</td></tr>
+    <tr><td><code>total_amount</code></td><td>amount + tax + charges</td><td>1130</td></tr>
+    <tr><td><code>transaction_uuid</code></td><td>Unique order ID (merchant-generated)</td><td>HVN-ABC123</td></tr>
+    <tr><td><code>product_code</code></td><td>Merchant code from eSewa</td><td>EPAYTEST</td></tr>
+    <tr><td><code>signature</code></td><td>HMAC-SHA256 of signed fields</td><td>base64 string</td></tr>
+    <tr><td><code>signed_field_names</code></td><td>Comma-separated fields used in signature</td><td>total_amount,transaction_uuid,product_code</td></tr>
+  </table>
+
+  <h3>Success Response (decoded from base64 <code>?data=</code>)</h3>
+  <pre>{
+  "transaction_code": "0007HBE",
+  "status": "COMPLETE",
+  "total_amount": "1130.0",
+  "transaction_uuid": "HVN-ABC123",
+  "product_code": "EPAYTEST",
+  "signed_field_names": "transaction_code,status,total_amount,transaction_uuid,product_code,signed_field_names",
+  "signature": "base64encodedHMAC=="
+}</pre>
+
+  <h3>Signature Verification (PHP)</h3>
+  <pre>$decoded = json_decode(base64_decode($_GET['data']), true);
+
+$message  = $decoded['total_amount'] . ','
+          . $decoded['transaction_uuid'] . ','
+          . $decoded['product_code'];
+
+$expected = base64_encode(hash_hmac('sha256', $message, $SECRET_KEY, true));
+
+if ($expected === $decoded['signature'] &amp;&amp; $decoded['status'] === 'COMPLETE') {
+    // Payment verified — save order
+}</pre>
+
+  <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2>6. Documentation &amp; References</h2>
+  <ul>
+    <li class="ref-link"><a href="https://developer.esewa.com.np" target="_blank">eSewa Developer Portal</a> — official API documentation</li>
+    <li class="ref-link"><a href="https://developer.esewa.com.np/pages/Test-credentials" target="_blank">eSewa Test Credentials</a></li>
+    <li class="ref-link"><a href="https://developer.esewa.com.np/pages/Epay" target="_blank">eSewa ePay v2 Integration Guide</a></li>
+    <li class="ref-link"><a href="https://www.php.net/manual/en/function.hash-hmac.php" target="_blank">PHP hash_hmac() — HMAC-SHA256</a></li>
+    <li class="ref-link"><a href="https://www.php.net/manual/en/function.password-hash.php" target="_blank">PHP password_hash() — bcrypt</a></li>
+  </ul>
+
+  <hr class="section-divider" />
+  <p style="font-size:0.8rem;color:#aaa;text-align:center;">Heaven E-Commerce &nbsp;|&nbsp; Technical Report &nbsp;|&nbsp; 2025</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+customer_id,name,email,age,gender,region,previous_purchases,engagement_score
+C001,Aarav Sharma,aarav.sharma@college.edu,22,Male,Kathmandu,5,85
+C002,Priya Thapa,priya.thapa@college.edu,21,Female,Pokhara,8,92
+C003,Rohan Karki,rohan.karki@college.edu,23,Male,Lalitpur,1,30
+C004,Sita Rai,sita.rai@college.edu,20,Female,Kathmandu,0,15
+C005,Bikash Gurung,bikash.gurung@college.edu,24,Male,Chitwan,12,95
+C006,Anita Magar,anita.magar@college.edu,22,Female,Pokhara,3,55
+C007,Dipesh Shrestha,dipesh.shrestha@college.edu,21,Male,Kathmandu,0,10
+C008,Kabita Tamang,kabita.tamang@college.edu,23,Female,Lalitpur,7,78
+C009,Suresh Bhandari,suresh.bhandari@college.edu,25,Male,Bhaktapur,2,40
+C010,Nisha Poudel,nisha.poudel@college.edu,20,Female,Kathmandu,10,88
+C011,Manish Adhikari,manish.adhikari@college.edu,22,Male,Pokhara,0,20
+C012,Rupa Basnet,rupa.basnet@college.edu,21,Female,Chitwan,6,70
+C013,Anil Joshi,anil.joshi@college.edu,24,Male,Kathmandu,1,25
+C014,Sunita Lama,sunita.lama@college.edu,23,Female,Lalitpur,9,90
+C015,Prakash Oli,prakash.oli@college.edu,22,Male,Bhaktapur,0,12
+C016,Kritika Dhakal,kritika.dhakal@college.edu,21,Female,Kathmandu,4,62
+C017,Nabin Khadka,nabin.khadka@college.edu,25,Male,Pokhara,11,93
+C018,Samjhana Rana,samjhana.rana@college.edu,20,Female,Chitwan,0,18
+C019,Ujjwal Pandey,ujjwal.pandey@college.edu,23,Male,Kathmandu,3,48
+C020,Binita Chaudhary,binita.chaudhary@college.edu,22,Female,Lalitpur,7,80
